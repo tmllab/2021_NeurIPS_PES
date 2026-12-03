@@ -96,8 +96,8 @@ def train(model, train_loader, optimizer, ceriation, epoch):
         loss = ceriation(logist, labels)
 
         acc1, acc5 = accuracy(logist, labels, topk=(1, 5))
-        losses.update(loss.item(), images[0].size(0))
-        top1.update(acc1[0], images[0].size(0))
+        losses.update(loss.item(), images.size(0))
+        top1.update(acc1[0], images.size(0))
 
         optimizer.zero_grad()
         loss.backward()
@@ -125,8 +125,8 @@ def evaluate(model, eva_loader, ceriation, prefix, ignore=-1):
             loss = ceriation(logist, labels)
             acc1, acc5 = accuracy(logist, labels, topk=(1, 5))
 
-            losses.update(loss.item(), images[0].size(0))
-            top1.update(acc1[0], images[0].size(0))
+            losses.update(loss.item(), images.size(0))
+            top1.update(acc1[0], images.size(0))
 
     if prefix != "":
         print(getTime(), prefix, round(top1.avg.item(), 2))
@@ -148,7 +148,7 @@ def evaluateWithBoth(model1, model2, eva_loader, prefix):
             logist2 = model2(images)
             logist = (F.softmax(logist1, dim=1) + F.softmax(logist2, dim=1)) / 2
             acc1, acc5 = accuracy(logist, labels, topk=(1, 5))
-            top1.update(acc1[0], images[0].size(0))
+            top1.update(acc1[0], images.size(0))
 
     if prefix != "":
         print(getTime(), prefix, round(top1.avg.item(), 2))
